@@ -1,0 +1,904 @@
+@font-face {
+    font-family: 'HeyComic';
+    src: url('Hey Comic.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    color: inherit;
+}
+
+body > img, .banner-image {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* === SCROLLBAR === */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #b0d9ff;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(rgb(255, 141, 74), rgb(75, 189, 255));
+    border-radius: 5px;
+}
+
+/* === BACKGROUND SPINNING CDs === */
+.bg-cd {
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background-image: url("sdgs.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0.7;
+    z-index: -2;
+    pointer-events: none;
+}
+
+.cd-left {
+    top: 15%;
+    left: -50px;
+    animation: spinCD linear both;
+    animation-timeline: scroll(root);
+}
+
+.cd-right {
+    bottom: 10%;
+    right: -50px;
+    animation: spinCDReverse linear both;
+    animation-timeline: scroll(root);
+}
+
+@keyframes spinCD {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(720deg); }
+}
+
+@keyframes spinCDReverse {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(-720deg); }
+}
+
+/* === NAVBAR & DROPDOWN === */
+.navbar {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    padding: 12px 0;
+    margin: 0;
+    background-color: #ff9065;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.navbar li {
+    position: relative;
+    margin: 0 12px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    padding: 4px 6px;
+    display: inline-block;
+    border-radius: 5px;
+}
+
+.navbar a:hover {
+    color: #fdc958;
+    text-decoration: underline;
+    background-color: #fdc958;
+}
+
+.navbar a img {
+    border-radius: 5px;
+}
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown .Dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #fdc958;
+    list-style: none;
+    padding: 8px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.dropdown:hover .Dropdown {
+    display: block;
+}
+
+.Dropdown li {
+    margin: 6px 0;
+}
+
+.Dropdown li a {
+    color: white;
+}
+
+.Dropdown li a:hover {
+    color: #ff7044;
+    text-decoration: underline;
+}
+
+/* === MAIN CONTENT & CARDS === */
+.main-content {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.content-card {
+    background-color: #ffffff;
+    border-radius: 15px;
+    padding: 35px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border: 3px double #99b4ff;
+}
+
+.content-card h2 {
+    margin-top: 0;
+    color: #ff7220;
+    font-size: 26px;
+    margin-bottom: 15px;
+    font-family: 'HeyComic', sans-serif;
+    letter-spacing: 3px;
+}
+
+.content-card p {
+    line-height: 1.8;
+    color: #233d94;
+    font-size: 22px;
+    text-align: justify;
+    margin-bottom: 15px;
+}
+
+/* === PURE CSS CAROUSEL === */
+.css-carousel {
+    position: relative;
+    width: 100%;
+    max-width: 750px;
+    height: 360px;
+    margin: 25px auto 0 auto;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border: #99b4ff 5px solid;
+}
+
+.css-carousel input[type="radio"] {
+    display: none;
+}
+
+.css-slides {
+    display: flex;
+    width: 400%;
+    height: 100%;
+    transition: transform 0.5s ease-in-out;
+}
+
+.css-slides img {
+    width: 25%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#slide1:checked ~ .css-slides { transform: translateX(0%); }
+#slide2:checked ~ .css-slides { transform: translateX(-25%); }
+#slide3:checked ~ .css-slides { transform: translateX(-50%); }
+#slide4:checked ~ .css-slides { transform: translateX(-75%); }
+
+.css-arrows .arrow {
+    display: none;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 18px;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.3s ease;
+    z-index: 3;
+}
+
+.css-arrows .arrow:hover {
+    background: #6570ff;
+}
+
+.css-arrows .prev { left: 14px; }
+.css-arrows .next { right: 14px; }
+
+#slide1:checked ~ .css-arrows .s1,
+#slide2:checked ~ .css-arrows .s2,
+#slide3:checked ~ .css-arrows .s3,
+#slide4:checked ~ .css-arrows .s4 {
+    display: flex;
+}
+
+.css-dots {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 2;
+}
+
+.css-dots label {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(191, 192, 255, 0.6);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#slide1:checked ~ .css-dots label[for="slide1"],
+#slide2:checked ~ .css-dots label[for="slide2"],
+#slide3:checked ~ .css-dots label[for="slide3"],
+#slide4:checked ~ .css-dots label[for="slide4"] {
+    background: #51abff;
+    transform: scale(1.25);
+}
+
+/* === 17 SDGs GRID === */
+.sdg-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.sdg-box {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+    background-color: #f0f0f0;
+}
+
+.sdg-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.sdg-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.92);
+    color: #ffffff;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.sdg-box:hover img {
+    transform: scale(1.08);
+}
+
+.sdg-box:hover .sdg-overlay {
+    opacity: 1;
+}
+
+.sdg-overlay h3 {
+    margin: 0 0 8px 0;
+    font-size: 14px;
+    color: #667dff;
+    line-height: 1.3;
+}
+
+.sdg-overlay p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #f1f5f9;
+    text-align: center;
+}
+
+/* === LATAR BELAKANG POINTS & ZOOM === */
+li.sdg-point {
+    background-color: #f5ebff;
+    color: #233d94;
+    margin: 20px 0;
+    padding: 20px 20px;
+    border-radius: 4px;
+    list-style:outside;
+}
+
+.hover-zoom {
+    overflow: hidden;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    border: 5px dashed #99b4ff;
+}
+
+.hover-zoom img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.35s ease;
+        border: 5px solid #99b4ff;
+}
+
+.hover-zoom:hover img {
+    transform: scale(1.08);
+}
+
+/* === SCROLLING TREES & FOOTER === */
+.trees {
+    width: 100%;
+    height: 120px;
+    background-image: url("trees.png");
+    background-size: auto 300px;
+    background-repeat: repeat-x;
+    background-position: bottom left;
+    animation: scrollTrees 18s linear infinite;
+    margin-top: -20px;
+}
+
+@keyframes scrollTrees {
+    0% { background-position-x: 0; }
+    100% { background-position-x: -1000px; }
+}
+
+footer {
+    position: relative;
+    background-color: #6ead5b;
+    padding: 30px;
+    bottom: 0;
+    text-align: center;
+    color: white;
+    z-index: 1;
+}
+
+/* === SCROLL TO TOP === */
+.scroll-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #BF8B2E;
+    color: white;
+    padding: 12px 15px;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 18px;
+    display: block;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+
+.scroll-to-top:hover {
+    background-color: #9a6e21;
+    transform: translateY(-3px);
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 600px) {
+    .sdg-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* === TIGA PILAR SDGs (3 VERTICAL COLUMNS SIDE-BY-SIDE) === */
+.pilar-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 vertical columns side-by-side */
+    gap: 20px;
+    margin-top: 25px;
+    align-items: stretch; /* Makes all 3 vertical blocks the exact same height */
+}
+
+.pilar-block {
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: #f8fafc;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border: 2px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+}
+
+.pilar-block:hover {
+    transform: translateY(-5px);
+}
+
+.pilar-header {
+    padding: 14px 16px;
+    color: #ffffff;
+    text-align: center;
+}
+
+.pilar-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-family: 'HeyComic', sans-serif;
+    letter-spacing: 1px;
+}
+
+/* Header colors matching the reference */
+.pilar-block.economic .pilar-header {
+    background-color: #154c8a;
+}
+
+.pilar-block.environmental .pilar-header {
+    background-color: #3b8ad9;
+}
+
+.pilar-block.social .pilar-header {
+    background-color: #5bb5e8;
+}
+
+.pilar-body {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.pilar-body p {
+    margin-top: 0;
+    margin-bottom: 18px;
+    color: #233d94;
+    font-size: 18px;
+    line-height: 1.6;
+    text-align: justify;
+}
+
+/* 2-column icon grid stacked vertically inside each pillar */
+.pilar-icons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: auto; /* Keeps the icon grids neatly aligned at the bottom */
+}
+
+.pilar-icons img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+    transition: transform 0.25s ease;
+}
+
+.pilar-icons img:hover {
+    transform: scale(1.06);
+}
+
+/* Stacks into 1 column automatically on small phone screens */
+@media (max-width: 768px) {
+    .pilar-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* === TABEL PERBANDINGAN SDGs VS MDGs === */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto; /* Supaya tabel bisa di-scroll ke samping di layar HP */
+    margin-top: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border: 2px solid #ff9e5e;
+}
+
+.sdg-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 22px;
+    background-color: #ffffff;
+    overflow: hidden;
+    border: 2px solid #ff9e5e;
+}
+
+.sdg-table thead {
+    background-color: #ff9065; /* Senada dengan warna navbar */
+    color: #ffffff;
+    border: 2px solid #ff9e5e;
+}
+
+.sdg-table th {
+    padding: 15px 18px;
+    font-family: 'HeyComic', sans-serif;
+    letter-spacing: 1px;
+    font-size: 18px;
+    border: 2px solid #ff9e5e;
+}
+
+.sdg-table td {
+    padding: 14px 18px;
+    color: #233d94;
+    line-height: 1.6;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+    border: 2px solid #ff9e5e;
+}
+
+/* Warna baris selang-seling agar mudah dibaca */
+.sdg-table tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+    border: 2px solid #ff9e5e;
+}
+
+/* Efek highlight saat kursor diarahkan ke baris tabel */
+.sdg-table tbody tr:hover {
+    background-color: #fdf8ef;
+    transition: background-color 0.2s ease;
+    border: 2px solid #ff9e5e;
+}
+
+/* Kolom pertama (Aspek Pembeda) dibuat sedikit menonjol */
+.sdg-table td:first-child {
+    background-color: #f5ebff;
+    width: 24%;
+    border: 2px solid #ff9e5e;
+}
+
+.icon-row {
+    display: flex;
+    justify-content: center; /* Centers the pair horizontally */
+    gap: 20px;               /* Space between the two boxes */
+    margin: 20px 0;
+}
+
+.image-icon {
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: #f8fafc;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border: 2px solid #e2e8f0;
+    transition: transform 0.3s ease;
+}
+
+.image-icon img {
+    height: auto;
+    display: block;
+}
+
+.image-icon:hover {
+    transform: translateY(-5px) scale(1.05);
+}
+.poster {
+      position: relative;
+      display: block;
+      margin: 30px auto;
+      width: 1000px;
+      max-width: 100%;
+      border: 5px solid #9eb8ff;
+    }
+
+    /* Base GIF keeps the container at the exact right height */
+    .poster img.default-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 5px solid #9eb8ff;
+    }
+
+    /* Hover PNG sits directly on top of the GIF */
+    .poster img.hover-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 0.2s ease-in-out;
+      border: 5px solid #4e6ec7;
+    }
+
+    /* Show the PNG when hovering over the poster */
+    .poster:hover img.hover-img {
+      opacity: 1;
+      border: 5px solid #4e6ec7;
+    }
+
+    /* === TWO-COLUMN LAYOUT (LEFT GALLERY + RIGHT CONTENT) === */
+/* Overrides .main-content width when using .page-layout */
+.main-content:has(.page-layout) {
+    max-width: 1300px;
+}
+
+.page-layout {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 30px;
+    width: 100%;
+}
+
+/* Left Column: Tall Image Gallery */
+/* Left Column: Tall Image Gallery (scrolls normally) */
+.left-gallery {
+    flex: 0 0 280px; /* Fixed 280px width on the left */
+    min-height: 82vh; /* Makes the box tall */
+    background-color: #ffffff;
+    border: 3px double #99b4ff;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.page-layout {
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+    width: 100%;
+    align-items: stretch;
+}
+
+.left-gallery h3 {
+    text-align: center;
+    margin: 0;
+    color: #ff7220;
+    font-family: 'HeyComic', sans-serif;
+    letter-spacing: 2px;
+    font-size: 20px;
+    border-bottom: 2px dashed #99b4ff;
+    padding-bottom: 10px;
+}
+
+.gallery-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.gallery-item {
+    background-color: #f8fafc;
+    padding: 8px;
+    border-radius: 12px;
+    border: 2px solid #99b4ff;
+}
+
+.gallery-item img:hover {
+    transform: scale(1.04);
+}
+
+.gallery-item p {
+    font-size: 18px;
+    text-align: center;
+    margin: 8px 2px 8px 2px;
+    color: #233d94;
+}
+
+/* Right Column: Main Content Cards */
+.right-content {
+    flex: 1;
+    min-width: 0; /* Prevents tables/images from breaking flexbox */
+    display: flex;
+    flex-direction: column;
+    gap: 40px; /* Restores the spacing between your white cards */
+}
+
+/* Stack vertically on mobile/tablets */
+@media (max-width: 850px) {
+    .page-layout {
+        flex-direction: column;
+    }
+    .left-gallery {
+        width: 100%;
+        flex: none;
+        min-height: auto;
+        position: static;
+    }
+}
+
+/* === SIMPLE IMAGE FRAME & HOVER === */
+.image-frame {
+    max-width: 100%;
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    border: 4px dashed #99b4ff;
+    background-color: #f8fafc;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    margin: 15px auto;
+}
+
+.image-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+/* Hover Effect */
+.image-frame:hover {
+    transform: translateY(-5px);
+    border-color: #ff7220;
+}
+
+.image-frame:hover img {
+    transform: scale(1.08);
+}
+
+/* Container to put 2 images side by side */
+.image-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px; /* Space between the two frames */
+    flex-wrap: wrap; /* Automatically stacks on small phone screens */
+    margin: 20px 0;
+}
+
+.image-row .image-frame {
+    margin: 0;
+}
+
+/* Transparent wrapper with no square box, border, or shadow */
+.wrapper-container {
+  position: relative;
+  width: 1000px;
+  height: 1000px;
+  margin: 40px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent;
+}
+
+/* The image itself spins in its true shape */
+.spinning-bg-image {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Keeps the whole image visible in its original shape */
+  animation: spinBackground 12s linear infinite;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Stationary content with no background color */
+.centered-content {
+  position: relative;
+  z-index: 2;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: transparent;
+  color: #ffffff;
+  font-size: 22px;
+}
+
+.centered-content h2 {
+    margin-top: 0;
+    color: #ffffff;
+    font-size: 26px;
+    margin-bottom: 15px;
+    font-family: 'HeyComic', sans-serif;
+    letter-spacing: 3px;
+}
+
+@keyframes spinBackground {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.about-me-section {
+  max-width: 200px;
+  margin: 40px auto;
+  padding: 20px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  font-family: 'Georgia', serif;
+  color: #7cb1ff;
+}
+
+.about-me-layout {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  background: transparent;
+}
+
+.profile-photo {
+  flex-shrink: 0;
+}
+
+.profile-photo img {
+  width: 210px;
+  height: 270px;
+  object-fit: cover;
+  border: 4px solid #869ff1;
+  border-radius: 18px;
+}
+
+.profile-details {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  background: transparent;
+  max-width: 300px;
+}
+
+.profile-details p {
+  margin: 0;
+}
+
+@media (max-width: 300px) {
+  .about-me-layout {
+    flex-direction: column;
+    text-align: center;
+    gap: 24px;
+  }
+}
+
+a {
+    color: #326ec9;
+    text-decoration: none;
+    
+}
